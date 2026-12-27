@@ -14,6 +14,7 @@ The following prompts are summarized and translated from French.
 | Help me configure HTTPS. | Certificate setup and verification |
 | Explain the GitHub API response. | Data models and JSON handling |
 | Help me document my work. | Documentation structure and drafting |
+| How can I map GitHub JSON to DTOs? | Suggested model and mapper implementations and explained the conversion process |
 
 An initial AI-generated prototype was discarded.
 I restarted the project manually with step-by-step AI guidance.

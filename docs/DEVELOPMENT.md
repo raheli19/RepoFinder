@@ -36,3 +36,10 @@
 ## Step 6 - Documentation
 - Created the docs folder.
 - Added the development log and AI usage documentation.
+
+## Step 7 - Data Models and Mapping
+- Created GitHubSearchResponse to deserialize GitHub search results.
+- Created RepositoryDto to expose selected repository information.
+- Implemented RepositoryMapper to convert JSON objects into DTOs.
+- Preserved the original JSON for future bookmark storage.
+- Successfully compiled the application.

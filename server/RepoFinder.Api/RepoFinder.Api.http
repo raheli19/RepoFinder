@@ -1,0 +1,6 @@
+@RepoFinder.Api_HostAddress = http://localhost:5072
+
+GET {{RepoFinder.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

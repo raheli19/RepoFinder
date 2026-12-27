@@ -1,0 +1,38 @@
+# Development Log
+
+## Step 1 - Requirements and Planning
+- Analyzed the project requirements.
+- Selected Angular 21, Angular Material and ASP.NET Core 10.
+- Planned the frontend and backend architecture.
+
+## Step 2 - Project Initialization
+- Created the RepoFinder root folder.
+- Opened the workspace in VS Code.
+- Initialized Git with a main branch.
+- Created the .gitignore file.
+- Created the .NET solution (RepoFinder.slnx).
+- Created the server folder.
+- Generated the ASP.NET Core Web API project.
+- Added the API project to the solution.
+
+## Step 3 - Backend Configuration
+- Reviewed the generated project files.
+- Built the application.
+- Fixed the Microsoft.OpenApi vulnerability by upgrading to 2.7.5.
+- Configured the local HTTPS certificate.
+- Started the server and tested the WeatherForecast endpoint.
+
+## Step 4 - GitHub Setup
+- Created the remote GitHub repository.
+- Connected the local repository to GitHub.
+- Pushed the initial commits.
+
+## Step 5 - Backend Preparation
+- Removed the default WeatherForecast files.
+- Updated the HTTP request file.
+- Analyzed the GitHub API response.
+- Created the Models, DTOs, Services and Interfaces folders.
+
+## Step 6 - Documentation
+- Created the docs folder.
+- Added the development log and AI usage documentation.

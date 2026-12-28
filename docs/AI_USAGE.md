@@ -24,6 +24,9 @@ The following prompts are summarized and translated from French.
 | How should I implement login and logout? | Provided guidance and code for user storage, authentication services and controllers |
 | Why does a JWT still work after logout? | Explained token validity and suggested session validation using OnTokenValidated |
 | How can I test authentication? | Suggested authentication and session revocation test scenarios |
+| How can I preserve complete GitHub search results? | Compared caching strategies and suggested a bounded temporary cache |
+| How should I implement bookmarks? | Suggested service and controller implementations using session storage |
+| How can I verify user isolation? | Proposed 15 manual API test scenarios executed with Thunder Client |
 
 An initial AI-generated prototype was discarded.
 I restarted the project manually with step-by-step AI guidance.

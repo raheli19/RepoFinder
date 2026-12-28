@@ -83,3 +83,21 @@
 - Added session validation using OnTokenValidated.
 - Verified that revoked sessions return HTTP 401.
 - Successfully tested the complete authentication lifecycle.
+
+## Step 14 - Repository Caching
+- Implemented a temporary cache for complete GitHub search results.
+- Configured a five-minute expiration and a 500-entry capacity.
+- Isolated cached results by session ID.
+
+## Step 15 - Bookmark Management
+- Implemented BookmarkService and BookmarksController.
+- Added endpoints to retrieve, add and remove bookmarks.
+- Stored complete repository JSON objects in user sessions.
+- Prevented duplicate bookmarks.
+
+## Step 16 - Backend Testing
+- Executed 15 manual bookmark and authentication scenarios.
+- Verified session and cache isolation between two users.
+- Tested duplicate bookmarks and invalid repository IDs.
+- Verified bookmark deletion and unauthorized access.
+- All 15 scenarios passed.

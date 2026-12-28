@@ -5,6 +5,10 @@ using RepoFinder.Api.Configuration;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using RepoFinder.Api.Sessions;
+using Microsoft.AspNetCore.Identity;
+using RepoFinder.Api.Models;
+using System.IdentityModel.Tokens.Jwt;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,6 +47,7 @@ builder.Services
     .Configure<IOptions<JwtSettings>>((options, jwtOptions) =>
     {
         var settings = jwtOptions.Value;
+        options.MapInboundClaims = false;
 
         options.TokenValidationParameters = new TokenValidationParameters
         {
@@ -61,6 +66,30 @@ builder.Services
 
             ValidAlgorithms = [SecurityAlgorithms.HmacSha256]
         };
+        // Reject tokens associated with expired or revoked sessions.
+        options.Events = new JwtBearerEvents
+        {
+            OnTokenValidated = context =>
+            {
+                var sessionStore = context.HttpContext.RequestServices
+                    .GetRequiredService<ISessionStore>();
+
+                var userId = context.Principal?
+                    .FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
+
+                var sessionId = context.Principal?
+                    .FindFirst("sid")?.Value;
+
+                if (!Guid.TryParse(userId, out var parsedUserId) ||
+                    !Guid.TryParse(sessionId, out var parsedSessionId) ||
+                    !sessionStore.IsSessionValid(parsedSessionId, parsedUserId))
+                {
+                    context.Fail("Invalid or expired session.");
+                }
+
+                return Task.CompletedTask;
+            }
+        };
     });
 
 // Configure the HTTP client for GitHub API requests.
@@ -76,6 +105,16 @@ builder.Services.AddHttpClient<IGitHubService, GitHubService>(client =>
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddScoped<ITokenService, TokenService>();
+// Register the custom in-memory session store.
+builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<ISessionStore, InMemorySessionStore>();
+
+// Register password hashing and demo user storage.
+builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
+builder.Services.AddSingleton<IUserStore, InMemoryUserStore>();
+
+// Register authentication service.
+builder.Services.AddScoped<IAuthService, AuthService>();
 var app = builder.Build();
 app.UseExceptionHandler();
 

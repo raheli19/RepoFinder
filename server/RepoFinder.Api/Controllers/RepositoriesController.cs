@@ -11,10 +11,12 @@ namespace RepoFinder.Api.Controllers;
 public class RepositoriesController : ControllerBase
 {
     private readonly IGitHubService _gitHubService;
+    private readonly IRepositoryCache _repositoryCache;
 
-    public RepositoriesController(IGitHubService gitHubService)
+    public RepositoriesController(IGitHubService gitHubService, IRepositoryCache repositoryCache)
     {
         _gitHubService = gitHubService;
+        _repositoryCache = repositoryCache;
     }
 
     [HttpGet("search")]
@@ -40,8 +42,18 @@ public class RepositoriesController : ControllerBase
                 detail: "Page must be greater than zero and perPage must be between 1 and 100.");
         }
 
+        var sessionId = User.FindFirst("sid")?.Value;
+
+        if (!Guid.TryParse(sessionId, out var parsedSessionId))
+        {
+            return Unauthorized();
+        }
+
         var result = await _gitHubService.SearchRepositoriesAsync(
             q.Trim(), page, perPage, cancellationToken);
+
+        // Preserve the original GitHub payload before mapping to DTOs.
+        _repositoryCache.StoreRepositories(parsedSessionId, result.Items);
 
         var repositories = result.Items
             .Select(RepositoryMapper.ToDto)

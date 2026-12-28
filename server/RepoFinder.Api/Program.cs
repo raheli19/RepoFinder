@@ -91,6 +91,7 @@ builder.Services
             }
         };
     });
+builder.Services.AddSingleton<IRepositoryCache, RepositoryCache>();
 
 // Configure the HTTP client for GitHub API requests.
 builder.Services.AddHttpClient<IGitHubService, GitHubService>(client =>
@@ -115,6 +116,7 @@ builder.Services.AddSingleton<IUserStore, InMemoryUserStore>();
 
 // Register authentication service.
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IBookmarkService, BookmarkService>();
 var app = builder.Build();
 app.UseExceptionHandler();
 

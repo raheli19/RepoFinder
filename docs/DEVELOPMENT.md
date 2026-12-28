@@ -64,3 +64,22 @@
 - Configured token validation and protected the search endpoint.
 - Verified that anonymous requests return HTTP 401.
 - Created the User model, login DTOs and token generation service.
+
+## Step 11 - Custom Session Management
+- Created a custom session store using IMemoryCache.
+- Implemented session creation, retrieval, validation and removal.
+- Associated each session with a unique identifier and user ID.
+- Configured automatic session expiration.
+
+## Step 12 - Authentication and Authorization
+- Created two demonstration accounts using User Secrets.
+- Implemented password hashing and credential verification.
+- Created login and logout endpoints.
+- Integrated session identifiers into JWT claims.
+- Tested authentication using Thunder Client.
+
+## Step 13 - Session Revocation
+- Identified that JWTs remained usable after logout.
+- Added session validation using OnTokenValidated.
+- Verified that revoked sessions return HTTP 401.
+- Successfully tested the complete authentication lifecycle.

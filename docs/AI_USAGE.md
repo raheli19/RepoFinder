@@ -20,6 +20,10 @@ The following prompts are summarized and translated from French.
 | How should I test my API? | Suggested manual test cases and error simulations |
 | How should I implement JWT authentication? | Explained JWT architecture and suggested configuration and token generation code |
 | How should I manage signing keys? | Guided secure key generation and User Secrets configuration |
+| How should I implement custom sessions? | Suggested an IMemoryCache-based session store and session lifecycle |
+| How should I implement login and logout? | Provided guidance and code for user storage, authentication services and controllers |
+| Why does a JWT still work after logout? | Explained token validity and suggested session validation using OnTokenValidated |
+| How can I test authentication? | Suggested authentication and session revocation test scenarios |
 
 An initial AI-generated prototype was discarded.
 I restarted the project manually with step-by-step AI guidance.

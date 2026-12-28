@@ -43,3 +43,16 @@
 - Implemented RepositoryMapper to convert JSON objects into DTOs.
 - Preserved the original JSON for future bookmark storage.
 - Successfully compiled the application.
+
+## Step 8 - GitHub API Integration
+- Created IGitHubService and GitHubService.
+- Configured HttpClient using dependency injection.
+- Implemented the repository search endpoint.
+- Added pagination and input validation.
+- Tested valid searches, invalid parameters and empty results.
+
+## Step 9 - Error Handling
+- Implemented a global exception handler using IExceptionHandler.
+- Standardized error responses using ProblemDetails.
+- Tested exception handling by simulating a GitHub API failure.
+- Added reusable HTTP requests for manual testing.

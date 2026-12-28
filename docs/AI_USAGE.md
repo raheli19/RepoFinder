@@ -15,6 +15,9 @@ The following prompts are summarized and translated from French.
 | Explain the GitHub API response. | Data models and JSON handling |
 | Help me document my work. | Documentation structure and drafting |
 | How can I map GitHub JSON to DTOs? | Suggested model and mapper implementations and explained the conversion process |
+| How should I integrate the GitHub API? | Suggested service, interface and controller implementations |
+| How can I centralize error handling? | Explained and proposed IExceptionHandler and ProblemDetails |
+| How should I test my API? | Suggested manual test cases and error simulations |
 
 An initial AI-generated prototype was discarded.
 I restarted the project manually with step-by-step AI guidance.

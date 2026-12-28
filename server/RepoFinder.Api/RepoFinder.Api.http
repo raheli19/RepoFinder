@@ -1,6 +1,33 @@
 @RepoFinder.Api_HostAddress = https://localhost:7207
 
+### OpenAPI documentation
 GET {{RepoFinder.Api_HostAddress}}/openapi/v1.json
 Accept: application/json
 
-###
+### Search repositories
+GET {{RepoFinder.Api_HostAddress}}/api/repositories/search?q=angular
+Accept: application/json
+
+### Search with pagination
+GET {{RepoFinder.Api_HostAddress}}/api/repositories/search?q=angular&page=1&perPage=2
+Accept: application/json
+
+### Empty search query - Expected 400
+GET {{RepoFinder.Api_HostAddress}}/api/repositories/search?q=
+Accept: application/json
+
+### Invalid page number - Expected 400
+GET {{RepoFinder.Api_HostAddress}}/api/repositories/search?q=angular&page=-1
+Accept: application/json
+
+### Invalid page size - Expected 400
+GET {{RepoFinder.Api_HostAddress}}/api/repositories/search?q=angular&perPage=150
+Accept: application/json
+
+### Special characters
+GET {{RepoFinder.Api_HostAddress}}/api/repositories/search?q=C%23&perPage=2
+Accept: application/json
+
+### No results
+GET {{RepoFinder.Api_HostAddress}}/api/repositories/search?q=xyznonexistentrepository987654321
+Accept: application/json

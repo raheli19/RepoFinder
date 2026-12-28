@@ -18,6 +18,8 @@ The following prompts are summarized and translated from French.
 | How should I integrate the GitHub API? | Suggested service, interface and controller implementations |
 | How can I centralize error handling? | Explained and proposed IExceptionHandler and ProblemDetails |
 | How should I test my API? | Suggested manual test cases and error simulations |
+| How should I implement JWT authentication? | Explained JWT architecture and suggested configuration and token generation code |
+| How should I manage signing keys? | Guided secure key generation and User Secrets configuration |
 
 An initial AI-generated prototype was discarded.
 I restarted the project manually with step-by-step AI guidance.

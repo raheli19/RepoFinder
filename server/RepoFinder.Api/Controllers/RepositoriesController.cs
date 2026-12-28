@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using RepoFinder.Api.Interfaces;
 using RepoFinder.Api.Mappers;
+using Microsoft.AspNetCore.Authorization;
 
 namespace RepoFinder.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/repositories")]
 public class RepositoriesController : ControllerBase
 {

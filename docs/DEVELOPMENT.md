@@ -56,3 +56,11 @@
 - Standardized error responses using ProblemDetails.
 - Tested exception handling by simulating a GitHub API failure.
 - Added reusable HTTP requests for manual testing.
+
+## Step 10 - JWT Authentication Setup
+- Installed and configured JWT Bearer authentication.
+- Updated vulnerable dependencies and the .NET SDK.
+- Generated a signing key and stored it using .NET User Secrets.
+- Configured token validation and protected the search endpoint.
+- Verified that anonymous requests return HTTP 401.
+- Created the User model, login DTOs and token generation service.

@@ -111,3 +111,19 @@
 - Updated and successfully executed the initial unit tests using Vitest.
 - Verified that npm audit reported no known vulnerabilities in production dependencies.
 - Identified 18 remaining vulnerabilities in development dependencies for further review.
+
+## Step 18 - UI Setup and Frontend Architecture
+- Installed Angular Material 21.
+- Defined a global color palette, typography and reusable SCSS variables.
+- Organized the frontend into core, features, shared and layout folders.
+- Designed the initial login and repository search interfaces.
+
+## Step 19 - Backend Communication
+- Configured the Angular development proxy to communicate with the .NET API.
+- Verified HTTPS communication through the proxy.
+- Confirmed that protected endpoints return HTTP 401 without a JWT.
+
+## Step 20 - TypeScript Models
+- Created authentication, repository and bookmark interfaces.
+- Aligned frontend models with backend DTOs.
+- Defined nullable properties and API response types.

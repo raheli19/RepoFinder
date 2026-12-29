@@ -30,6 +30,10 @@ The following prompts are summarized and translated from French.
 | How should I initialize Angular 21? | Guided project creation, configuration and dependency installation |
 | How can I resolve TypeScript compatibility issues? | Identified a version mismatch between VS Code and Angular |
 | How should I update the generated tests? | Suggested unit tests for the root component and router outlet |
+| How should I design a professional interface? | Generated a visual mockup and suggested a global SCSS theme |
+| How should I organize the Angular application? | Proposed a feature-based folder structure |
+| How can Angular communicate with my .NET API? | Guided proxy configuration and connection testing |
+| How should I represent backend DTOs in Angular? | Suggested corresponding TypeScript interfaces |
 
 An initial AI-generated prototype was discarded.
 I restarted the project manually with step-by-step AI guidance.

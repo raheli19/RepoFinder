@@ -34,6 +34,8 @@ The following prompts are summarized and translated from French.
 | How should I organize the Angular application? | Proposed a feature-based folder structure |
 | How can Angular communicate with my .NET API? | Guided proxy configuration and connection testing |
 | How should I represent backend DTOs in Angular? | Suggested corresponding TypeScript interfaces |
+| How should I manage JWT authentication in Angular? | Compared token storage strategies and suggested an AuthService implementation |
+| How can I protect Angular routes and API requests? | Explained and proposed functional interceptors and route guards |
 
 An initial AI-generated prototype was discarded.
 I restarted the project manually with step-by-step AI guidance.

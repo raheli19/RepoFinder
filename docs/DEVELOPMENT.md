@@ -127,3 +127,14 @@
 - Created authentication, repository and bookmark interfaces.
 - Aligned frontend models with backend DTOs.
 - Defined nullable properties and API response types.
+
+## Step 21 - Frontend Authentication
+- Configured Angular HttpClient.
+- Implemented AuthService using Signals and RxJS.
+- Added in-memory JWT storage.
+- Created an HTTP interceptor to attach JWTs to API requests.
+- Implemented an authentication guard to protect private routes.
+- Successfully compiled the frontend.
+
+Current limitation: refreshing the browser clears the in-memory
+authentication state. Session restoration will be reviewed before delivery.

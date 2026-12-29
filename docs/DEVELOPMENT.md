@@ -101,3 +101,13 @@
 - Tested duplicate bookmarks and invalid repository IDs.
 - Verified bookmark deletion and unauthorized access.
 - All 15 scenarios passed.
+
+## Step 17 - Frontend Initialization
+- Created an Angular 21 application using standalone components.
+- Enabled routing and SCSS.
+- Resolved an npm installation issue using npm 11.
+- Configured VS Code to use the project's TypeScript 5.9.3 version.
+- Removed the default Angular template.
+- Updated and successfully executed the initial unit tests using Vitest.
+- Verified that npm audit reported no known vulnerabilities in production dependencies.
+- Identified 18 remaining vulnerabilities in development dependencies for further review.

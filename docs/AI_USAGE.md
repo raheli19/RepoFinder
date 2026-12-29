@@ -27,6 +27,9 @@ The following prompts are summarized and translated from French.
 | How can I preserve complete GitHub search results? | Compared caching strategies and suggested a bounded temporary cache |
 | How should I implement bookmarks? | Suggested service and controller implementations using session storage |
 | How can I verify user isolation? | Proposed 15 manual API test scenarios executed with Thunder Client |
+| How should I initialize Angular 21? | Guided project creation, configuration and dependency installation |
+| How can I resolve TypeScript compatibility issues? | Identified a version mismatch between VS Code and Angular |
+| How should I update the generated tests? | Suggested unit tests for the root component and router outlet |
 
 An initial AI-generated prototype was discarded.
 I restarted the project manually with step-by-step AI guidance.

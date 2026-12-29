@@ -136,5 +136,25 @@
 - Implemented an authentication guard to protect private routes.
 - Successfully compiled the frontend.
 
+## Step 22 - Login Page
+- Created the login component using Angular Material.
+- Implemented Reactive Forms with input validation.
+- Added password visibility controls and loading indicators.
+- Designed a responsive login page using global SCSS variables.
+- Connected the login form to the .NET authentication API.
+
+## Step 23 - Routing and Navigation
+- Configured lazy-loaded routes.
+- Protected the search page with an authentication guard.
+- Implemented automatic redirection after successful login.
+- Verified that unauthenticated users are redirected to the login page.
+
+## Step 24 - Frontend Integration Testing
+- Tested empty fields and password visibility.
+- Verified invalid credentials handling.
+- Successfully authenticated against the backend.
+- Tested protected navigation and browser refresh behavior.
+- All seven manual test scenarios passed.
+
 Current limitation: refreshing the browser clears the in-memory
 authentication state. Session restoration will be reviewed before delivery.

@@ -36,6 +36,9 @@ The following prompts are summarized and translated from French.
 | How should I represent backend DTOs in Angular? | Suggested corresponding TypeScript interfaces |
 | How should I manage JWT authentication in Angular? | Compared token storage strategies and suggested an AuthService implementation |
 | How can I protect Angular routes and API requests? | Explained and proposed functional interceptors and route guards |
+| How can I implement the login page based on the mockup? | Suggested Reactive Forms, Angular Material components, HTML and SCSS |
+| How should authenticated navigation work? | Guided lazy loading, route protection and login redirection |
+| How can I verify frontend and backend integration? | Proposed manual tests using browser developer tools |
 
 An initial AI-generated prototype was discarded.
 I restarted the project manually with step-by-step AI guidance.

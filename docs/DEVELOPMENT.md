@@ -156,5 +156,20 @@
 - Tested protected navigation and browser refresh behavior.
 - All seven manual test scenarios passed.
 
+## Step 25 - Application Layout and Navigation
+- Created a shared MainLayout for authenticated pages.
+- Implemented nested routes for Search and Bookmarks.
+- Protected child routes using the authentication guard.
+- Created a responsive navigation bar using Angular Material.
+- Added active route highlighting and a dynamic user avatar.
+- Implemented the user dropdown menu and logout functionality.
+- Successfully tested navigation and server-side logout.
+
+## Step 26 - Frontend Component Testing
+- Fixed missing routing providers in isolated component tests.
+- Configured HTTP testing providers.
+- Added tests for navigation links, branding and layout rendering.
+- Successfully executed 11 Angular unit tests.
+
 Current limitation: refreshing the browser clears the in-memory
 authentication state. Session restoration will be reviewed before delivery.

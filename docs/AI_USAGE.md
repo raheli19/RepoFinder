@@ -39,6 +39,9 @@ The following prompts are summarized and translated from French.
 | How can I implement the login page based on the mockup? | Suggested Reactive Forms, Angular Material components, HTML and SCSS |
 | How should authenticated navigation work? | Guided lazy loading, route protection and login redirection |
 | How can I verify frontend and backend integration? | Proposed manual tests using browser developer tools |
+| How should I share a navigation bar between authenticated pages? | Suggested a shared layout using nested routes |
+| How can I implement the navigation bar from the mockup? | Proposed Angular Material components, responsive styling and logout integration |
+| How can I resolve Angular test dependency injection errors? | Identified missing providers and suggested additional component tests |
 
 An initial AI-generated prototype was discarded.
 I restarted the project manually with step-by-step AI guidance.

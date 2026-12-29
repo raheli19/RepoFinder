@@ -1,0 +1,80 @@
+<header class="navbar">
+  <div class="navbar-container">
+
+    <!-- Application branding -->
+    <a class="brand" routerLink="/search">
+      <div class="brand-icon">
+        <mat-icon>account_tree</mat-icon>
+      </div>
+
+      <span class="brand-name">RepoFinder</span>
+    </a>
+
+    <!-- Main navigation -->
+    <nav class="nav-links" aria-label="Main navigation">
+
+      <a
+        routerLink="/search"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        class="nav-link">
+
+        <mat-icon>search</mat-icon>
+        <span>Search</span>
+      </a>
+
+      <a
+        routerLink="/bookmarks"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        class="nav-link">
+
+        <mat-icon>bookmark_border</mat-icon>
+        <span>Bookmarks</span>
+
+        <span class="bookmark-badge">
+          {{ bookmarkCount() }}
+        </span>
+      </a>
+
+    </nav>
+
+    <!-- User account -->
+    <button
+      type="button"
+      class="user-button"
+      [matMenuTriggerFor]="userMenu"
+      aria-label="Open user menu">
+
+      <span class="user-avatar">
+        {{ userInitial() }}
+      </span>
+
+      <span class="username">
+        {{ username() }}
+      </span>
+
+      <mat-icon class="dropdown-icon">
+        keyboard_arrow_down
+      </mat-icon>
+
+    </button>
+
+    <!-- User dropdown menu -->
+    <mat-menu #userMenu="matMenu" xPosition="before">
+
+      <button
+        mat-menu-item
+        type="button"
+        (click)="logout()"
+        [disabled]="isLoggingOut()">
+
+        <mat-icon class="logout-icon">logout</mat-icon>
+        <span class="logout-text">Sign out</span>
+
+      </button>
+
+    </mat-menu>
+
+  </div>
+</header>

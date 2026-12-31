@@ -1,6 +1,6 @@
 namespace RepoFinder.Api.Models;
 
-public class User
+public record User
 {
     public required Guid Id { get; init; }
 

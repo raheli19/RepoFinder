@@ -20,9 +20,14 @@ public class InMemoryUserStore : IUserStore
         foreach (var account in accounts)
         {
             var username = account.Key;
-            var password = account.Value
-                ?? throw new InvalidOperationException(
-                    "Demo account password is missing.");
+            var password = account.Value;
+
+            if (string.IsNullOrWhiteSpace(username) ||
+                string.IsNullOrWhiteSpace(password))
+            {
+                throw new InvalidOperationException(
+                    "Demo account credentials are missing.");
+            }
 
             var user = new User
             {
@@ -31,10 +36,9 @@ public class InMemoryUserStore : IUserStore
                 PasswordHash = string.Empty
             };
 
-            _users.Add(username, new User
+            // Store only the hashed password in the user dictionary.
+            _users.Add(username, user with
             {
-                Id = user.Id,
-                Username = username,
                 PasswordHash = passwordHasher.HashPassword(user, password)
             });
         }

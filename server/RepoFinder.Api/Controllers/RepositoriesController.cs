@@ -41,6 +41,14 @@ public class RepositoriesController : ControllerBase
                 title: "Invalid pagination parameters",
                 detail: "Page must be greater than zero and perPage must be between 1 and 100.");
         }
+        // GitHub only exposes the first 1,000 search results.
+        if ((long)(page - 1) * perPage >= 1000)
+        {
+            return Problem(
+                statusCode: StatusCodes.Status400BadRequest,
+                title: "Pagination limit exceeded",
+                detail: "GitHub only allows access to the first 1,000 results.");
+        }
 
         var sessionId = User.FindFirst("sid")?.Value;
 

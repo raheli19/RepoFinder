@@ -13,10 +13,7 @@ using System.Net.Http.Headers;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 // Bind and validate JWT configuration at application startup.
 builder.Services.AddOptions<JwtSettings>()
@@ -31,8 +28,8 @@ builder.Services.AddOptions<JwtSettings>()
         "JWT expiration must be positive.")
     .Validate(settings =>
     !string.IsNullOrWhiteSpace(settings.SecretKey) &&
-    Convert.TryFromBase64String(settings.SecretKey, new byte[32], out var length)
-    && length == 32,
+    Convert.TryFromBase64String(settings.SecretKey, new byte[32], out var length) &&
+    length == 32,
     "JWT secret key must be a valid 256-bit Base64 key.")
     .ValidateOnStart();
 

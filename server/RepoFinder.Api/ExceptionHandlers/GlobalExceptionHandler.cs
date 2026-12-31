@@ -25,6 +25,9 @@ public class GlobalExceptionHandler : IExceptionHandler
             HttpRequestException { StatusCode: HttpStatusCode.TooManyRequests }
                 => (429, "GitHub API rate limit exceeded."),
 
+            HttpRequestException { StatusCode: HttpStatusCode.UnprocessableEntity }
+                => (422, "GitHub could not process the search request."),
+
             HttpRequestException
                 => (502, "External service unavailable."),
 

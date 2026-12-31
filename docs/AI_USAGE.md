@@ -42,6 +42,20 @@ The following prompts are summarized and translated from French.
 | How should I share a navigation bar between authenticated pages? | Suggested a shared layout using nested routes |
 | How can I implement the navigation bar from the mockup? | Proposed Angular Material components, responsive styling and logout integration |
 | How can I resolve Angular test dependency injection errors? | Identified missing providers and suggested additional component tests |
+| How should I implement repository search in Angular? | Provided RepositoryService code with HTTP query parameters and pagination |
+| How can I synchronize bookmarks across components? | Suggested and implemented a shared BookmarkService using Angular Signals |
+| How can I build the search page from the mockup? | Provided search bar and gallery code with responsive styling |
+| Why does submitting the search form redirect me to login? | Identified a native form submission issue and suggested a fix |
+| How can I create reusable repository cards? | Provided component code for repository details, bookmark actions and user feedback |
+| How can I preserve search results when navigating between pages? | Suggested a SearchStateService to store the last search and pagination state |
+| How should I implement the bookmarks page? | Provided code for displaying saved repositories and handling empty states |
+| Why does GitHub return a rate limit error? | Explained API limits and suggested specific error handling |
+| How can I increase the GitHub API quota? | Guided personal access token configuration using .NET User Secrets |
+| How can I implement pagination? | Provided pagination logic and responsive controls accounting for GitHub's 1,000-result limit |
+| How can I improve navigation between result pages? | Suggested automatic scrolling using viewChild and scrollIntoView |
+| How should I test Angular services? | Provided unit tests using Vitest and HttpTestingController |
+| How can I test search and bookmark components? | Provided component tests covering rendering, pagination, bookmark actions and error handling |
+
 
 An initial AI-generated prototype was discarded.
 I restarted the project manually with step-by-step AI guidance.

@@ -171,5 +171,65 @@
 - Added tests for navigation links, branding and layout rendering.
 - Successfully executed 11 Angular unit tests.
 
+## Step 27 – Repository and bookmark services
+
+- Implemented RepositoryService to communicate with the search API.
+- Implemented BookmarkService to manage saved repositories.
+- Used Angular Signals to keep the bookmark counter synchronized.
+- Verified communication between Angular and the .NET API.
+
+## Step 28 – Repository search
+
+- Created a reusable search bar component.
+- Supported search submission using the button and Enter key.
+- Implemented loading, error and empty states.
+- Fixed an issue where submitting the form caused a page reload.
+
+## Step 29 – Repository gallery
+
+- Created a reusable RepositoryCard component.
+- Displayed repository details, owner avatars and GitHub links.
+- Added bookmark and removal actions with visual feedback.
+- Implemented a responsive gallery layout.
+
+## Step 30 – Search state management
+
+- Created SearchStateService to preserve search results when
+  navigating between Search and Bookmarks.
+- Preserved the search query, results and current page.
+
+## Step 31 – Bookmarks page
+
+- Displayed saved repositories using the RepositoryCard component.
+- Added an empty state and a link back to the search page.
+- Updated the gallery and bookmark counter after removal.
+
+## Step 32 – GitHub API rate limits
+
+- Investigated GitHub API rate limit errors.
+- Added specific error handling for rate limit responses.
+- Configured an optional GitHub personal access token using
+  .NET User Secrets.
+- Verified the authenticated search limit of 30 requests per minute.
+
+## Step 33 – Pagination
+
+- Implemented pagination with 12 repositories per page.
+- Accounted for GitHub's limit of 1,000 accessible search results.
+- Added responsive pagination controls.
+- Implemented automatic scrolling when changing pages.
+
+## Step 34 – Frontend testing
+
+- Added tests for repository search and bookmark management.
+- Tested search state restoration and pagination.
+- Tested repository cards, notifications and error handling.
+- Used HttpTestingController to simulate API responses.
+- Fixed missing providers in component tests.
+
+Validation:
+- 62 frontend tests passed.
+- Angular production build completed successfully.
+
 Current limitation: refreshing the browser clears the in-memory
 authentication state. Session restoration will be reviewed before delivery.

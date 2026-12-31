@@ -36,6 +36,9 @@ export class Login {
   protected readonly hidePassword = signal(true);
   protected readonly isLoading = signal(false);
   protected readonly errorMessage = signal('');
+  protected readonly sessionExpired = signal(
+    this.router.currentNavigation()?.extras.state?.['sessionExpired'] === true
+  );
 
   protected readonly loginForm = this.formBuilder.nonNullable.group({
     username: ['', [Validators.required, Validators.maxLength(50)]],
@@ -58,6 +61,7 @@ export class Login {
 
     this.isLoading.set(true);
     this.errorMessage.set('');
+    this.sessionExpired.set(false);
 
     const credentials = this.loginForm.getRawValue();
 

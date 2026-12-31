@@ -1,118 +1,102 @@
 <main class="login-page">
-  <section class="login-card">
+    <section class="login-card">
 
-    <!-- Application branding -->
-    <div class="brand">
-      <div class="brand-icon">
-        <mat-icon>account_tree</mat-icon>
-      </div>
+        <!-- Application branding -->
+        <div class="brand">
+            <div class="brand-icon">
+                <mat-icon>account_tree</mat-icon>
+            </div>
 
-      <span class="brand-name">RepoFinder</span>
-    </div>
-
-    <!-- Login header -->
-    <header class="login-header">
-      <h1>Welcome back</h1>
-      <p>Sign in to your account</p>
-    </header>
-
-    <!-- Authentication form -->
-    <form
-      class="login-form"
-      [formGroup]="loginForm"
-      (ngSubmit)="onSubmit()">
-
-      <!-- Username -->
-      <div class="form-group">
-        <label for="username">Username</label>
-
-        <mat-form-field appearance="outline" subscriptSizing="dynamic">
-          <mat-icon matPrefix>person_outline</mat-icon>
-
-          <input
-            matInput
-            id="username"
-            type="text"
-            formControlName="username"
-            placeholder="Enter your username"
-            autocomplete="username"
-          />
-
-          @if (loginForm.controls.username.hasError('required')) {
-            <mat-error>Username is required.</mat-error>
-          }
-
-          @if (loginForm.controls.username.hasError('maxlength')) {
-            <mat-error>Username cannot exceed 50 characters.</mat-error>
-          }
-        </mat-form-field>
-      </div>
-
-      <!-- Password -->
-      <div class="form-group">
-        <label for="password">Password</label>
-
-        <mat-form-field appearance="outline" subscriptSizing="dynamic">
-          <mat-icon matPrefix>lock_outline</mat-icon>
-
-          <input
-            matInput
-            id="password"
-            [type]="hidePassword() ? 'password' : 'text'"
-            formControlName="password"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-          />
-
-          <button
-            mat-icon-button
-            matSuffix
-            type="button"
-            (click)="togglePasswordVisibility()"
-            [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'">
-
-            <mat-icon>
-              {{ hidePassword() ? 'visibility' : 'visibility_off' }}
-            </mat-icon>
-          </button>
-
-          @if (loginForm.controls.password.hasError('required')) {
-            <mat-error>Password is required.</mat-error>
-          }
-
-          @if (loginForm.controls.password.hasError('maxlength')) {
-            <mat-error>Password cannot exceed 128 characters.</mat-error>
-          }
-        </mat-form-field>
-      </div>
-
-      <!-- Authentication error -->
-      @if (errorMessage()) {
-        <div class="error-message" role="alert">
-          <mat-icon>error_outline</mat-icon>
-          <span>{{ errorMessage() }}</span>
+            <span class="brand-name">RepoFinder</span>
         </div>
-      }
 
-      <!-- Submit button -->
-      <button
-        matButton="filled"
-        class="login-button"
-        type="submit"
-        [disabled]="isLoading()">
+        <!-- Login header -->
+        <header class="login-header">
+            <h1>Welcome back</h1>
+            <p>Sign in to your account</p>
+        </header>
 
-        @if (isLoading()) {
-          <span class="loading-content">
-            <mat-spinner diameter="20"></mat-spinner>
-            Signing in...
-          </span>
-        } @else {
-          Sign in
-        }
+        <!-- Authentication form -->
+        <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
 
-      </button>
+            <!-- Session expiration notice -->
+            @if (sessionExpired()) {
+            <div class="session-message" role="status">
+                <mat-icon>schedule</mat-icon>
+                <span>Your session has expired. Please sign in again.</span>
+            </div>
+            }
+            <!-- Username -->
+            <div class="form-group">
+                <label for="username">Username</label>
 
-    </form>
+                <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                    <mat-icon matPrefix>person_outline</mat-icon>
 
-  </section>
+                    <input matInput id="username" type="text" formControlName="username"
+                        placeholder="Enter your username" autocomplete="username" />
+
+                    @if (loginForm.controls.username.hasError('required')) {
+                    <mat-error>Username is required.</mat-error>
+                    }
+
+                    @if (loginForm.controls.username.hasError('maxlength')) {
+                    <mat-error>Username cannot exceed 50 characters.</mat-error>
+                    }
+                </mat-form-field>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                    <mat-icon matPrefix>lock_outline</mat-icon>
+
+                    <input matInput id="password" [type]="hidePassword() ? 'password' : 'text'"
+                        formControlName="password" placeholder="Enter your password" autocomplete="current-password" />
+
+                    <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility()"
+                        [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'">
+
+                        <mat-icon>
+                            {{ hidePassword() ? 'visibility' : 'visibility_off' }}
+                        </mat-icon>
+                    </button>
+
+                    @if (loginForm.controls.password.hasError('required')) {
+                    <mat-error>Password is required.</mat-error>
+                    }
+
+                    @if (loginForm.controls.password.hasError('maxlength')) {
+                    <mat-error>Password cannot exceed 128 characters.</mat-error>
+                    }
+                </mat-form-field>
+            </div>
+
+            <!-- Authentication error -->
+            @if (errorMessage()) {
+            <div class="error-message" role="alert">
+                <mat-icon>error_outline</mat-icon>
+                <span>{{ errorMessage() }}</span>
+            </div>
+            }
+
+            <!-- Submit button -->
+            <button matButton="filled" class="login-button" type="submit" [disabled]="isLoading()">
+
+                @if (isLoading()) {
+                <span class="loading-content">
+                    <mat-spinner diameter="20"></mat-spinner>
+                    Signing in...
+                </span>
+                } @else {
+                Sign in
+                }
+
+            </button>
+
+        </form>
+
+    </section>
 </main>

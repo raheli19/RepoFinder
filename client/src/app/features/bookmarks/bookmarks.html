@@ -1,1 +1,71 @@
-<p>bookmarks works!</p>
+<div class="bookmarks-page page-container">
+
+  <!-- Page header -->
+  <header class="bookmarks-header">
+
+    <div class="header-content">
+
+      <div class="header-icon">
+        <mat-icon>bookmark</mat-icon>
+      </div>
+
+      <div class="header-text">
+        <h1>My Bookmarks</h1>
+        <p>Your saved GitHub repositories</p>
+      </div>
+
+    </div>
+
+    @if (bookmarkCount() > 0) {
+      <div class="bookmark-count">
+        {{ bookmarkCount() }}
+        {{ bookmarkCount() === 1 ? 'repository' : 'repositories' }}
+      </div>
+    }
+
+  </header>
+
+  <!-- Saved repositories -->
+  @if (bookmarks().length > 0) {
+
+    <section class="bookmarks-grid" aria-label="Saved repositories">
+
+      @for (repository of bookmarks(); track repository.id) {
+        <app-repository-card
+          [repository]="repository"
+        />
+      }
+
+    </section>
+
+  } @else {
+
+    <!-- Empty bookmarks state -->
+    <section class="empty-state">
+
+      <div class="empty-icon">
+        <mat-icon>bookmark_border</mat-icon>
+      </div>
+
+      <h2>No bookmarks yet</h2>
+
+      <p>
+        Discover GitHub repositories and save your favorites
+        to find them here.
+      </p>
+
+      <a
+        matButton="filled"
+        routerLink="/search"
+        class="explore-button">
+
+        <mat-icon>search</mat-icon>
+        Explore repositories
+
+      </a>
+
+    </section>
+
+  }
+
+</div>

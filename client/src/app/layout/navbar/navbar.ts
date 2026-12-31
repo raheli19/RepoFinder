@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { finalize } from 'rxjs';
+import { BookmarkService } from '../../core/services/bookmark.service';
 
 import { AuthService } from '../../core/services/auth.service';
 
@@ -22,6 +23,7 @@ import { AuthService } from '../../core/services/auth.service';
 export class Navbar {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly bookmarkService = inject(BookmarkService);
 
   protected readonly username = computed(
     () => this.authService.getUsername() ?? 'User'
@@ -31,8 +33,7 @@ export class Navbar {
     () => this.username().charAt(0).toUpperCase()
   );
 
-  // Will be connected to BookmarkService.
-  protected readonly bookmarkCount = signal(0);
+  protected readonly bookmarkCount = this.bookmarkService.bookmarkCount;
 
   protected readonly isLoggingOut = signal(false);
 

@@ -1,0 +1,85 @@
+<article class="repository-card">
+
+  <!-- Repository header -->
+  <div class="card-header">
+
+    <img
+      class="owner-avatar"
+      [src]="repository().ownerAvatarUrl"
+      [alt]="repository().ownerName"
+      loading="lazy"
+    />
+
+    <div class="repository-info">
+      <h3
+        class="repository-name"
+        [matTooltip]="repository().name">
+        {{ repository().name }}
+      </h3>
+
+      <span class="owner-name">
+        {{ '@' + repository().ownerName }}
+      </span>
+    </div>
+
+    <!-- Bookmark button -->
+    <button
+      mat-icon-button
+      type="button"
+      class="bookmark-button"
+      [class.bookmarked]="isBookmarked()"
+      [disabled]="isUpdating()"
+      [attr.aria-pressed]="isBookmarked()"
+      [attr.aria-label]="isBookmarked()
+        ? 'Remove from bookmarks'
+        : 'Add to bookmarks'"
+      [matTooltip]="isBookmarked()
+        ? 'Remove from bookmarks'
+        : 'Add to bookmarks'"
+      (click)="toggleBookmark()">
+
+      <mat-icon>
+        {{ isBookmarked() ? 'bookmark' : 'bookmark_border' }}
+      </mat-icon>
+
+    </button>
+
+  </div>
+
+  <!-- Repository description -->
+  <p class="repository-description">
+    {{ repository().description || 'No description available.' }}
+  </p>
+
+  <!-- Repository metadata -->
+  <div class="card-footer">
+
+    <div class="language">
+      <span
+        class="language-dot"
+        [style.background-color]="languageColor()">
+      </span>
+
+      <span>{{ repository().language || 'Other' }}</span>
+    </div>
+
+    <div class="stars">
+      <mat-icon>star_outline</mat-icon>
+      <span>{{ formattedStars() }}</span>
+    </div>
+
+    <a
+      class="github-link"
+      [href]="repository().htmlUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      matTooltip="View on GitHub"
+      [attr.aria-label]="'View ' + repository().name + ' on GitHub'">
+
+      <mat-icon>open_in_new</mat-icon>
+
+    </a>
+
+  </div>
+
+</article>

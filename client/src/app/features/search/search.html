@@ -1,1 +1,165 @@
-<p>search works!</p>
+<div class="search-page page-container">
+
+    <!-- Search header -->
+    <section class="search-header">
+
+        <h1>
+            Discover <span>GitHub</span> repositories
+        </h1>
+
+        <app-search-bar [initialQuery]="searchQuery()" [isLoading]="isLoading()"
+            (searchSubmitted)="searchRepositories($event)" (searchCleared)="clearSearch()" />
+
+    </section>
+
+    <div #resultsAnchor class="results-anchor"></div>
+
+    <!-- Loading state -->
+    @if (isLoading()) {
+    <section class="state-container" role="status">
+
+        <mat-spinner diameter="44"></mat-spinner>
+
+        <p>Searching GitHub repositories...</p>
+
+    </section>
+    }
+
+    <!-- Error state -->
+    @else if (errorMessage()) {
+    <section class="state-container error-state" role="alert">
+
+        <div class="state-icon">
+            <mat-icon>error_outline</mat-icon>
+        </div>
+
+        <h2>Unable to complete search</h2>
+
+        <p>{{ errorMessage() }}</p>
+
+    </section>
+    }
+
+    <!-- Initial state -->
+    @else if (!searchQuery()) {
+    <section class="state-container">
+
+        <div class="state-icon">
+            <mat-icon>travel_explore</mat-icon>
+        </div>
+
+        <h2>Start exploring</h2>
+
+        <p>
+            Search for a repository, framework or programming language
+            to discover open-source projects.
+        </p>
+
+    </section>
+    }
+
+    <!-- Empty results -->
+    @else if (repositories().length === 0) {
+    <section class="state-container">
+
+        <div class="state-icon">
+            <mat-icon>search_off</mat-icon>
+        </div>
+
+        <h2>No repositories found</h2>
+
+        <p>
+            No results for "{{ searchQuery() }}".
+            Try another keyword.
+        </p>
+
+    </section>
+    }
+
+    <!-- Search results -->
+    @else {
+    <section class="results-section">
+
+        <div class="results-header">
+            <h2>Search results</h2>
+
+            <span class="results-count">
+                ({{ totalCount() | number }} repositories)
+            </span>
+        </div>
+
+        <!-- Repository gallery -->
+        <div class="results-grid">
+
+            @for (repository of repositories(); track repository.id) {
+            <app-repository-card [repository]="repository" />
+            }
+
+        </div>
+        <!-- Pagination -->
+        @if (totalPages() > 1) {
+        <nav class="pagination" aria-label="Search results pagination">
+
+            <!-- Previous page -->
+            <button type="button" class="pagination-button navigation-button"
+                [disabled]="currentPage() === 1 || isLoading()" (click)="changePage(currentPage() - 1)"
+                aria-label="Previous page">
+
+                <mat-icon>chevron_left</mat-icon>
+                <span>Previous</span>
+
+            </button>
+
+            <!-- First page -->
+            @if (currentPage() > 3) {
+            <button type="button" class="pagination-button" (click)="changePage(1)">
+                1
+            </button>
+
+            @if (currentPage() > 4) {
+            <span class="pagination-dots">...</span>
+            }
+            }
+
+            <!-- Pages around the current page -->
+            @for (offset of [-2, -1, 0, 1, 2]; track offset) {
+            @let page = currentPage() + offset;
+
+            @if (page >= 1 && page <= totalPages()) { <button type="button" class="pagination-button"
+                [class.active]="page === currentPage()" [attr.aria-current]="page === currentPage() ? 'page' : null"
+                [attr.aria-label]="'Page ' + page" (click)="changePage(page)">
+
+                {{ page }}
+
+                </button>
+                }
+                }
+
+                <!-- Last page -->
+                @if (currentPage() < totalPages() - 2) { @if (currentPage() < totalPages() - 3) { <span
+                    class="pagination-dots">...</span>
+                    }
+
+                    <button type="button" class="pagination-button" (click)="changePage(totalPages())">
+
+                        {{ totalPages() }}
+
+                    </button>
+                    }
+
+                    <!-- Next page -->
+                    <button type="button" class="pagination-button navigation-button"
+                        [disabled]="currentPage() === totalPages() || isLoading()"
+                        (click)="changePage(currentPage() + 1)" aria-label="Next page">
+
+                        <span>Next</span>
+                        <mat-icon>chevron_right</mat-icon>
+
+                    </button>
+
+        </nav>
+        }
+    </section>
+    }
+
+</div>

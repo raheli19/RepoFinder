@@ -1,0 +1,224 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+}
+
+.bookmarks-page {
+  padding-top: 56px;
+  padding-bottom: 64px;
+}
+
+// Page header
+.bookmarks-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  margin-bottom: 40px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 60px;
+  height: 60px;
+
+  background-color: var(--color-primary-light);
+  border-radius: var(--radius-lg);
+  color: var(--color-primary);
+
+  mat-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 30px;
+  }
+}
+
+.header-text {
+  h1 {
+    color: var(--color-text);
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  p {
+    margin-top: 6px;
+    color: var(--color-text-secondary);
+    font-size: 15px;
+  }
+}
+
+// Repository count
+.bookmark-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+
+  padding: 9px 16px;
+
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  border-radius: var(--radius-md);
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+// Repository gallery
+.bookmarks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+// Empty state
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 400px;
+  padding: 64px 24px;
+
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px dashed #cbd5e1;
+  border-radius: var(--radius-xl);
+
+  h2 {
+    margin-top: 24px;
+
+    color: var(--color-text);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+  }
+
+  p {
+    max-width: 380px;
+    margin-top: 12px;
+
+    color: var(--color-text-secondary);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+.empty-icon {
+  display: grid;
+  place-items: center;
+
+  width: 88px;
+  height: 88px;
+
+  border-radius: 50%;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+
+  mat-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 42px;
+  }
+}
+
+// Navigation button
+.explore-button {
+  margin-top: 28px;
+  height: 48px;
+  padding-inline: 24px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  @include mat.button-overrides((
+    filled-container-shape: 10px,
+    filled-container-color: var(--color-primary),
+    filled-label-text-color: white,
+  ));
+
+  transition:
+    transform var(--transition-duration) ease,
+    box-shadow var(--transition-duration) ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 16px rgb(79 70 229 / 20%);
+  }
+}
+
+// Tablet layout
+@media (max-width: 1024px) {
+  .bookmarks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+// Mobile layout
+@media (max-width: 650px) {
+  .bookmarks-page {
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+
+  .bookmarks-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .header-content {
+    gap: 12px;
+  }
+
+  .header-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .header-text {
+    h1 {
+      font-size: 26px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+  .bookmarks-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .empty-state {
+    min-height: 340px;
+    padding: 40px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-button {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

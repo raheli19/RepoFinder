@@ -1,42 +1,28 @@
 <form class="search-form" (submit)="$event.preventDefault(); onSubmit()">
 
-  <div class="search-input-container">
+    <div class="search-input-container">
 
-    <mat-icon class="search-icon">search</mat-icon>
+        <mat-icon class="search-icon">search</mat-icon>
 
-    <input
-      type="text"
-      class="search-input"
-      [formControl]="searchControl"
-      placeholder="Search repositories..."
-      aria-label="Search repositories"
-      autocomplete="off"
-    />
+        <input type="text" class="search-input" [formControl]="searchControl" placeholder="Search repositories..."
+            aria-label="Search repositories" autocomplete="off" spellcheck="false" autocapitalize="off" />
 
-    @if (searchControl.value) {
-      <button
-        mat-icon-button
-        type="button"
-        class="clear-button"
-        aria-label="Clear search"
-        [disabled]="isLoading()"
-        (click)="clearSearch()">
+        @if (searchControl.value) {
+        <button mat-icon-button type="button" class="clear-button" aria-label="Clear search" [disabled]="isLoading()"
+            (click)="clearSearch()">
 
-        <mat-icon>close</mat-icon>
+            <mat-icon>close</mat-icon>
 
-      </button>
-    }
+        </button>
+        }
 
-  </div>
+    </div>
 
-  <button
-    matButton="filled"
-    type="submit"
-    class="search-button"
-    [disabled]="isLoading() || !searchControl.value.trim()">
+    <button matButton="filled" type="submit" class="search-button"
+        [disabled]="isLoading() || !searchControl.value.trim()">
 
-    Search
+        Search
 
-  </button>
+    </button>
 
 </form>

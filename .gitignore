@@ -15,6 +15,13 @@ obj/
 .env
 .env.*
 !.env.example
+secrets.json
+
+# Private keys and certificates
+*.pfx
+*.p12
+*.pem
+*.key
 
 # IDE
 .idea/

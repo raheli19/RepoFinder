@@ -55,6 +55,10 @@ The following prompts are summarized and translated from French.
 | How can I improve navigation between result pages? | Suggested automatic scrolling using viewChild and scrollIntoView |
 | How should I test Angular services? | Provided unit tests using Vitest and HttpTestingController |
 | How can I test search and bookmark components? | Provided component tests covering rendering, pagination, bookmark actions and error handling |
+| How should I handle expired JWT sessions? | Suggested centralized HTTP 401 handling in the authentication interceptor |
+| How can I notify users when their session expires? | Provided navigation state handling and notification styling |
+| How can I test the authentication interceptor? | Provided automated tests using mocked authentication and routing services |
+| How can I test the login component? | Provided tests for form validation, authentication responses, session expiration and duplicate submissions |
 
 
 An initial AI-generated prototype was discarded.

@@ -231,5 +231,27 @@ Validation:
 - 62 frontend tests passed.
 - Angular production build completed successfully.
 
+## Step 35 – Session expiration handling
+
+- Updated the authentication interceptor to handle unauthorized
+  API responses.
+- Implemented automatic session clearing and redirection to login.
+- Prevented delayed responses from invalidating a newer session.
+- Added a session expiration notification on the login page.
+- Verified the behavior manually by restarting the backend
+  during an authenticated session.
+
+## Step 36 – Authentication testing
+
+- Added automated tests for the JWT interceptor.
+- Tested authentication headers and unauthorized responses.
+- Tested login form validation, password visibility and error messages.
+- Verified session expiration notifications and redirections.
+- Tested duplicate login request prevention.
+
+Validation:
+- 83 frontend tests passed.
+- Angular production build completed successfully.
+
 Current limitation: refreshing the browser clears the in-memory
 authentication state. Session restoration will be reviewed before delivery.

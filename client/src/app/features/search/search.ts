@@ -1,4 +1,15 @@
-import { Component, computed, DestroyRef, inject, signal, OnInit, ElementRef, viewChild } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  signal,
+  OnInit,
+  ElementRef,
+  viewChild,
+  afterNextRender,
+  Injector
+} from '@angular/core';
 import { SearchStateService } from '../../core/services/search-state.service';
 import { DecimalPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -27,6 +38,7 @@ import { RepositoryCard } from '../../shared/components/repository-card/reposito
 export class Search implements OnInit {
   private readonly repositoryService = inject(RepositoryService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
   private readonly searchStateService = inject(SearchStateService);
   private readonly resultsAnchor = viewChild.required<ElementRef<HTMLElement>>('resultsAnchor');
 
@@ -55,7 +67,11 @@ export class Search implements OnInit {
       this.currentPage.set(savedSearch.currentPage);
     }
   }
-  protected searchRepositories(query: string, page: number = 1): void {
+  protected searchRepositories(
+    query: string,
+    page: number = 1,
+    scrollToResults = false
+  ): void {
     if (!query.trim() || this.isLoading()) {
       return;
     }
@@ -77,6 +93,15 @@ export class Search implements OnInit {
         next: response => {
           this.repositories.set(response.items);
           this.totalCount.set(response.totalCount);
+          // Scroll after Angular has rendered the new results.
+          if (scrollToResults) {
+            afterNextRender(() => {
+              this.resultsAnchor().nativeElement.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+              });
+            }, { injector: this.injector });
+          }
 
           // Preserve the search state when navigating between pages.
           this.searchStateService.saveSearch(
@@ -130,12 +155,6 @@ export class Search implements OnInit {
       return;
     }
 
-    this.searchRepositories(this.searchQuery(), page);
-
-    // Return to the beginning of the search results.
-    this.resultsAnchor().nativeElement.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
+    this.searchRepositories(this.searchQuery(), page, true);
   }
 }

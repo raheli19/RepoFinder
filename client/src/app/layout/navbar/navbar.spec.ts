@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { BookmarkService } from '../../core/services/bookmark.service';
 
 import { Navbar } from './navbar';
 
@@ -15,7 +16,8 @@ describe('Navbar', () => {
       providers: [
         provideRouter([]),
         provideHttpClient(),
-        provideHttpClientTesting()
+        provideHttpClientTesting(),
+        BookmarkService
       ]
     }).compileComponents();
 

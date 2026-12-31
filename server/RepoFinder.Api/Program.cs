@@ -9,6 +9,7 @@ using RepoFinder.Api.Sessions;
 using Microsoft.AspNetCore.Identity;
 using RepoFinder.Api.Models;
 using System.IdentityModel.Tokens.Jwt;
+using System.Net.Http.Headers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -93,6 +94,7 @@ builder.Services
     });
 builder.Services.AddSingleton<IRepositoryCache, RepositoryCache>();
 
+var githubToken = builder.Configuration["GitHub:Token"]?.Trim();
 // Configure the HTTP client for GitHub API requests.
 builder.Services.AddHttpClient<IGitHubService, GitHubService>(client =>
 {
@@ -100,6 +102,13 @@ builder.Services.AddHttpClient<IGitHubService, GitHubService>(client =>
     client.DefaultRequestHeaders.UserAgent.ParseAdd("RepoFinder/1.0");
     client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
     client.Timeout = TimeSpan.FromSeconds(15);
+
+    // Authenticate GitHub requests when a token is configured.
+    if (!string.IsNullOrWhiteSpace(githubToken))
+    {
+        client.DefaultRequestHeaders.Authorization =
+            new AuthenticationHeaderValue("Bearer", githubToken);
+    }
 });
 
 // Register centralized exception handling.

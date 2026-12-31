@@ -59,6 +59,10 @@ The following prompts are summarized and translated from French.
 | How can I notify users when their session expires? | Provided navigation state handling and notification styling |
 | How can I test the authentication interceptor? | Provided automated tests using mocked authentication and routing services |
 | How can I test the login component? | Provided tests for form validation, authentication responses, session expiration and duplicate submissions |
+| Can you review my backend architecture and authentication? | Reviewed dependency injection, JWT validation, user storage and session management |
+| How can I improve API validation? | Suggested pagination limit validation and handling of GitHub HTTP 422 responses |
+| How can I check dependency vulnerabilities? | Guided NuGet and npm audits and explained dependency compatibility |
+| How can I verify that secrets are excluded from Git? | Suggested Git inspection commands and additional .gitignore rules |
 
 
 An initial AI-generated prototype was discarded.

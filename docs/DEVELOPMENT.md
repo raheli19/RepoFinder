@@ -253,5 +253,23 @@ Validation:
 - 83 frontend tests passed.
 - Angular production build completed successfully.
 
+## Step 37 – Code review and security checks
+
+- Reviewed authentication, JWT validation and session management.
+- Improved demo account initialization and credential validation.
+- Added server-side validation for GitHub's pagination limit.
+- Improved handling of GitHub API validation errors.
+- Reviewed NuGet and npm dependencies for known vulnerabilities.
+- Extended .gitignore to exclude private keys and certificates.
+- Checked tracked files and Git history for sensitive files.
+
+Validation:
+- Backend and frontend builds completed successfully.
+- All 83 frontend tests passed.
+- No known vulnerabilities were reported in NuGet packages
+  or npm production dependencies.
+- npm reported 24 development dependency vulnerabilities.
+  No compatible automatic fix was identified during the review.
+
 Current limitation: refreshing the browser clears the in-memory
 authentication state. Session restoration will be reviewed before delivery.

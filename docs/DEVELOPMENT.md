@@ -271,5 +271,20 @@ Validation:
 - npm reported 24 development dependency vulnerabilities.
   No compatible automatic fix was identified during the review.
 
+  ## Step 38 – Final frontend improvements and validation
+
+- Reviewed desktop and mobile layouts using Chrome DevTools.
+- Added a custom SVG favicon matching the application's branding.
+- Disabled spell checking and automatic capitalization in the search field.
+- Improved pagination scrolling using Angular's afterNextRender.
+- Verified navigation, search and bookmark management.
+- Inspected browser console and network requests for unexpected errors
+  and duplicate API calls.
+
+Validation:
+- All 83 frontend tests passed across 12 test files.
+- Angular production build completed successfully.
+- No unexpected console or HTTP errors were observed during testing.
+
 Current limitation: refreshing the browser clears the in-memory
 authentication state. Session restoration will be reviewed before delivery.

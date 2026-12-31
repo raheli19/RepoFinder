@@ -63,6 +63,10 @@ The following prompts are summarized and translated from French.
 | How can I improve API validation? | Suggested pagination limit validation and handling of GitHub HTTP 422 responses |
 | How can I check dependency vulnerabilities? | Guided NuGet and npm audits and explained dependency compatibility |
 | How can I verify that secrets are excluded from Git? | Suggested Git inspection commands and additional .gitignore rules |
+| Can you review the desktop and mobile interface? | Reviewed screenshots and suggested minor visual improvements |
+| How can I customize the application favicon? | Provided SVG code matching the application branding |
+| Why does pagination scrolling sometimes fail? | Suggested using Angular's afterNextRender to synchronize scrolling with rendering |
+| How can I verify frontend performance and API calls? | Guided browser console and network inspection using Chrome DevTools |
 
 
 An initial AI-generated prototype was discarded.

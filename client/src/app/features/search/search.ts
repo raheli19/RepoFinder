@@ -108,6 +108,8 @@ export class Search implements OnInit {
         return 'Please enter a valid search query.';
       case 401:
         return 'Your session has expired. Please sign in again.';
+      case 422:
+        return 'Unable to process this search. Please check your query or try again later.';
       case 429:
         return 'GitHub rate limit reached. Please try again later.';
       case 502:

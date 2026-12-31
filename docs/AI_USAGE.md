@@ -67,7 +67,3 @@ The following prompts are summarized and translated from French.
 | How can I customize the application favicon? | Provided SVG code matching the application branding |
 | Why does pagination scrolling sometimes fail? | Suggested using Angular's afterNextRender to synchronize scrolling with rendering |
 | How can I verify frontend performance and API calls? | Guided browser console and network inspection using Chrome DevTools |
-
-
-An initial AI-generated prototype was discarded.
-I restarted the project manually with step-by-step AI guidance.

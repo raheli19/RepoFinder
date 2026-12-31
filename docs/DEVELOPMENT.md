@@ -286,5 +286,3 @@ Validation:
 - Angular production build completed successfully.
 - No unexpected console or HTTP errors were observed during testing.
 
-Current limitation: refreshing the browser clears the in-memory
-authentication state. Session restoration will be reviewed before delivery.
